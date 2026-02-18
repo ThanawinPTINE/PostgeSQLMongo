@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+    <h1>View Book</h1>
+    <table class="book-table">
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Actions</th> </tr>
+        <% if(locals.books) { %>
+            <% books.forEach(function(book) { %>
+            <tr>
+                <td><%= book.title %></td>
+                <td><%= book.author %></td>
+                <td>
+                    <a href="/update/<%= book.id %>">Edit</a>
+                    <a href="/delete/<%= book.id %>">Delete</a>
+                </td>
+            </tr>
+            <% }); %>
+        <% } %>
+    </table>
+    <div class="link-center" style="text-align:center; margin-top:20px;">
+        <a href="/create">Create New Book</a>
+    </div>
+</body>
+</html>
